@@ -26,60 +26,14 @@ EM.ORD_AR = ["الأول", "الثاني", "الثالث", "الرابع", "ال
 EM.LABELS = {
   ar: { dir: "rtl", question: "السؤال", marks: "درجة", subject: "المادة", grade: "الصف", date: "التاريخ", time: "الزمن",
     total: "الدرجة الكلية", year: "العام الدراسي", teacher: "مدرّس المادة", key: "نموذج الإجابة", obtained: "الدرجة المستحقة",
-    full: "الدرجة", sum: "المجموع", marksTitle: "تبويب الدرجات", branch: ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح", "ط", "ي"], ordinal: true,
-    name: "الاسم", number: "الرقم", tf: ["ص", "خ"], colA: "( أ )", colB: "( ب )", pts: "درجة" },
+    full: "الدرجة", sum: "المجموع", marksTitle: "تبويب الدرجات", branch: ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح", "ط", "ي"], ordinal: true, name_ar: "الاسم", num_ar: "الرقم" },
   en: { dir: "ltr", question: "Question", marks: "marks", subject: "Subject", grade: "Class", date: "Date", time: "Time",
     total: "Total marks", year: "Academic year", teacher: "Teacher", key: "Answer Key", obtained: "Score",
-    full: "Marks", sum: "Total", marksTitle: "Marks Table", branch: ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], ordinal: false,
-    name: "Name", number: "No.", tf: ["T", "F"], colA: "( A )", colB: "( B )", pts: "pts" },
+    full: "Marks", sum: "Total", marksTitle: "Marks Table", name: "Name", number: "No.", end: "- End of questions -", partA: "(A)", partB: "(B)", branch: ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], ordinal: false },
   fr: { dir: "ltr", question: "Question", marks: "points", subject: "Matière", grade: "Classe", date: "Date", time: "Durée",
     total: "Total", year: "Année scolaire", teacher: "Enseignant", key: "Corrigé", obtained: "Note",
-    full: "Points", sum: "Total", marksTitle: "Barème", branch: ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], ordinal: false,
-    name: "Nom", number: "N°", tf: ["V", "F"], colA: "( A )", colB: "( B )", pts: "pts" },
-  tr: { dir: "ltr", question: "Soru", marks: "puan", subject: "Ders", grade: "Sınıf", date: "Tarih", time: "Süre",
-    total: "Toplam", year: "Eğitim yılı", teacher: "Öğretmen", key: "Cevap anahtarı", obtained: "Not",
-    full: "Puan", sum: "Toplam", marksTitle: "Puan Tablosu", branch: ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], ordinal: false,
-    name: "Adı Soyadı", number: "No", tf: ["D", "Y"], colA: "( A )", colB: "( B )", pts: "puan" }
+    full: "Points", sum: "Total", marksTitle: "Barème", name: "Nom", number: "N°", end: "- Fin des questions -", partA: "(A)", partB: "(B)", branch: ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], ordinal: false }
 };
-
-/* عناوين جاهزة للأقسام حسب لغة الورقة (تظهر كاقتراحات في خانة الملاحظة) */
-EM.NOTES = {
-  ar: ["اختر الإجابة الصحيحة", "أجب عن الأسئلة الآتية", "ضع إشارة (✓) أو (✗)", "صل بين العمودين", "أكمل الفراغات", "علّل ما يأتي"],
-  en: ["Read the following text then choose the correct answer a, b, c, or d:", "Read the following text then do the tasks below:",
-    "Write true (T) or false (F):", "Answer the following questions about the text:", "Choose the correct answer a, b, c, or d:",
-    "Match each item in (A) with the suitable choice from (B):", "Write suitable questions about the underlined words:",
-    "Answer the following questions:", "Write a 50-word paragraph about ONE of the following topics:",
-    "Complete the sentences with the words in the box:", "Put the verbs between brackets in the correct tense:",
-    "Rewrite the sentences as indicated:", "Fill in the blanks with a suitable word:"],
-  fr: ["Lisez le texte puis choisissez la bonne réponse a, b, c ou d :", "Lisez le texte puis faites les activités suivantes :",
-    "Répondez par Vrai (V) ou Faux (F) :", "Répondez aux questions suivantes d'après le texte :", "Choisissez la bonne réponse a, b, c ou d :",
-    "Associez chaque élément de (A) au choix qui convient dans (B) :", "Posez des questions sur les mots soulignés :",
-    "Répondez aux questions :", "Écrivez un paragraphe de 50 mots sur UN des sujets suivants :",
-    "Complétez les phrases avec les mots de la liste :", "Mettez les verbes entre parenthèses au temps convenable :",
-    "Réécrivez les phrases comme indiqué :", "Complétez avec un mot qui convient :"],
-  tr: ["Aşağıdaki metni dikkatlice okuyunuz ve altındaki soruları cevaplayınız.", "Doğru olanlar için “Doğru”, yanlış olanlar için “Yanlış” yazınız.",
-    "Doğru seçeneği işaretleyiniz.", "Aşağıdaki soruları metne göre cevaplayınız.", "Boşluğa uygun olan kelimeyi yazınız.",
-    "Cümleleri mantıklı bir sıraya koyunuz (1-5).", "Diyaloğu sıralayınız.", "Altı çizili kelimelerle ilgili sorular yazınız.", "En az 40 kelimeyle yazınız."]
-};
-
-/* قوالب تنسيق جاهزة. الإنكليزي: عمودان وعناوين A/B/C كما في قالب الإنكليزية.
-   الفرنسي: عمود واحد وأجزاء I- II- III- وبنود 1- 2- مع درجة كل بند (10 pts) وخيارات a- b- c- d- في سطر
-   كما في قوالب الفرنسية (الأساسي، الثالث الأدبي، الثالث العلمي). */
-EM.STYLE_PRESETS = {
-  en: { lang: "en", hlang: "ar", numbering: "alpha", itemNum: "continuous", itemSep: "auto", optSep: ".", optLetters: "auto", optsLayout: "grid", itemMarkFmt: "plain",
-    cols: "2", nameFields: true, endText: "End of Exam", font: "'Times New Roman',serif", size: 15, lineH: 1.5, qgap: 3, sep: "none", marksTable: false, answersSheet: true, qcolor: "#000000" },
-  fr: { lang: "fr", hlang: "ar", numbering: "default", itemNum: "continuous", itemSep: "-", optSep: "-", optLetters: "auto", optsLayout: "row4", itemMarkFmt: "unit",
-    cols: "1", nameFields: true, endText: "………………………………………………Fin………………………………………………", font: "'Times New Roman',serif", size: 15, lineH: 1.35, qgap: 2, sep: "none", marksTable: false, answersSheet: true, qcolor: "#000000" },
-  "ar-sci": { lang: "ar", hlang: "same", numbering: "default", itemNum: "restart", itemSep: ")", optSep: "", optLetters: "latin", optsLayout: "row4", itemMarkFmt: "unit",
-    cols: "1", nameFields: false, endText: "انتهت الأسئلة", sep: "none", marksTable: false, answersSheet: true },
-  tr: { lang: "tr", hlang: "ar", numbering: "default", itemNum: "continuous", itemSep: ".", optSep: ")", optLetters: "auto", optsLayout: "row4", itemMarkFmt: "unit",
-    cols: "1", nameFields: true, endText: "………………………………………………Başarılar………………………………………………", font: "'Times New Roman',serif", size: 15, lineH: 1.35, qgap: 2, sep: "none", marksTable: false, answersSheet: true, qcolor: "#000000" },
-  "ar-islamic": { lang: "ar", hlang: "same", numbering: "default", itemNum: "restart", itemSep: "-", optSep: "", optLetters: "arabic", optsLayout: "row4", itemMarkFmt: "unit",
-    cols: "1", nameFields: false, endText: "انتهت الأسئلة", sep: "none", marksTable: false, answersSheet: true },
-  "ar-lang": { lang: "ar", hlang: "same", numbering: "default", itemNum: "restart", itemSep: "-", optSep: "", optLetters: "arabic", optsLayout: "row4", itemMarkFmt: "unit",
-    cols: "1", nameFields: false, endText: "انتهت الأسئلة", sep: "none", marksTable: false, answersSheet: true }
-};
-
 
 EM.SYMBOLS = [
   ["عمليات", ["+", "−", "×", "÷", "=", "≠", "≈", "±", "<", ">", "≤", "≥", "%", "‰"]],
