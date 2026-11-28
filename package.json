@@ -1,6 +1,6 @@
 {
   "name": "exam-maker-desktop",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "صانع الامتحانات المفتوح — نسخة سطح المكتب (ويندوز)",
   "author": "Exam Maker",
   "license": "MIT",
@@ -8,7 +8,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node test/run.js && node test/render.test.js",
+    "test": "node test/run.js && node test/render.test.js && node test/templates.test.js",
     "dist": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {

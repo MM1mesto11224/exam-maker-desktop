@@ -37,15 +37,11 @@
 <!-- ===== البيانات ===== -->
 <section class="panel on" id="tab-info">
   <div class="card">
-    <h2>📚 قوالب المواد الجاهزة</h2>
-    <div class="meta hint">اختر المادة ثم الصف ثم الفرع (إن وُجد) ليُحمَّل هيكل الامتحان الجاهز: عناوين الأسئلة ودرجاتها وأنواع البنود، لتكتب أنت الأسئلة داخلها.</div>
-    <div class="grid">
-      <label>المادة<select id="tplSubject"></select></label>
-      <label>الصف<select id="tplGrade"></select></label>
-      <label id="tplBranchWrap">الفرع / النموذج<select id="tplBranch"></select></label>
-    </div>
-    <div class="actions"><button class="btn green grow" id="btnTpl">📥 تحميل القالب</button></div>
-    <div class="meta" id="tplInfo" style="margin-top:6px"></div>
+    <h2>📚 قوالب المواد</h2>
+    <div class="meta hint">اختر المادة والصف (والفرع إن وُجد) فتُحمَّل بنية القالب الرسمي: الأسئلة والدرجات وتعليمات الأقسام ونمط الطباعة، لتعبئتها بأسئلتك. شعار المدرسة واسمها لا يتغيّران.</div>
+    <select id="tplSelect"></select>
+    <div class="meta" id="tplNote" style="margin:4px 0"></div>
+    <div class="actions"><button class="btn grow" id="btnTplLoad">📥 تحميل القالب</button></div>
   </div>
   <div class="card">
     <h2>الكليشة — بيانات الامتحان</h2>
@@ -153,6 +149,11 @@
       <button class="btn green grow" id="btnAddQ">➕ إضافة سؤال</button>
       <button class="btn ghost" id="btnDemo">🧪 مثال جاهز</button>
     </div>
+    <div class="actions">
+      <button class="btn ghost grow" id="btnDemoEn">🇬🇧 نموذج امتحان إنكليزي</button>
+      <button class="btn ghost grow" id="btnDemoFr">🇫🇷 نموذج امتحان فرنسي</button>
+    </div>
+    <datalist id="dlNotes"></datalist>
   </div>
 </section>
 
@@ -185,25 +186,32 @@
 <!-- ===== التنسيق ===== -->
 <section class="panel" id="tab-design">
   <div class="card">
-    <h2>نمط ورقة اللغات</h2>
-    <div class="meta hint">أقسام A وB وC بعمودين وترقيم متسلسل وكليشة عربية، مع أنواع أسئلة: اختيار من متعدد وصح/خطأ ومزاوجة وسطور نقطية.</div>
-    <div class="actions">
-      <button class="btn grow" id="btnStyleEn">🇬🇧 نمط امتحان الإنكليزية</button>
-      <button class="btn grow" id="btnStyleFr">🇫🇷 نمط امتحان الفرنسية</button>
-      <button class="btn ghost" id="btnStyleStd">↩ النمط العادي</button>
-    </div>
-  </div>
-  <div class="card">
     <h2>تنسيق الورقة</h2>
+    <div class="actions">
+      <button class="btn ghost grow" id="btnStyleEn">🇬🇧 نمط امتحان الإنكليزية</button>
+      <button class="btn ghost grow" id="btnStyleFr">🇫🇷 نمط امتحان الفرنسية</button>
+    </div>
+    <div class="meta hint">القالب الجاهز يضبط: لغة الأسئلة، ترويسة عربية، ترقيم A/B/C وفروع متسلسلة، عمودين بخط فاصل، حقلي الاسم والرقم، وخطًا لاتينيًا. يمكن تعديل كل خيار بعد ذلك.</div>
     <div class="grid">
       <label>خط الورقة<select data-bind="design.font">
         <option value="'Traditional Arabic',serif">Traditional Arabic</option>
         <option value="'Simplified Arabic',sans-serif">Simplified Arabic</option>
         <option value="'Times New Roman',serif">Times New Roman</option>
         <option value="Tahoma,sans-serif">Tahoma</option>
-        <option value="Arial,sans-serif">Arial</option>
+        <option value="Arial,sans-serif">Arial</option><option value="Calibri,Arial,sans-serif">Calibri</option><option value="'Century Gothic',Arial,sans-serif">Century Gothic</option>
       </select></label>
-      <label>لغة الورقة المطبوعة<select data-bind="design.lang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
+      <label>لغة الورقة المطبوعة<select data-bind="design.lang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="tr">Türkçe</option></select></label>
+      <label>لغة الكليشة (الترويسة)<select data-bind="design.hlang"><option value="same">نفس لغة الأسئلة</option><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="tr">Türkçe</option></select></label>
+      <label>ترقيم الأسئلة<select data-bind="design.numbering"><option value="default">السؤال الأول / Question 1</option><option value="alpha">A. B. C. (حروف لاتينية)</option></select></label>
+      <label>ترقيم الفروع<select data-bind="design.itemNum"><option value="branch">a- b- c- (أ- ب- ج-)</option><option value="continuous">1. 2. 3. متسلسل عبر كل الأسئلة</option><option value="restart">1. 2. 3. يبدأ من 1 في كل سؤال</option></select></label>
+      <label>تخطيط خيارات الاختيار من متعدد<select data-bind="design.optsLayout"><option value="grid">شبكة 2×2</option><option value="row4">أربعة أعمدة في سطر</option><option value="row">سطر واحد متتابع</option><option value="list">قائمة عمودية</option></select></label>
+      <label>حروف الخيارات<select data-bind="design.optLetters"><option value="auto">حسب لغة الورقة</option><option value="latin">A B C D</option><option value="arabic">أ ب ج د</option></select></label>
+      <label>علامة بعد حرف الخيار<select data-bind="design.optSep"><option value="auto">تلقائي</option><option value=".">a.</option><option value="-">a-</option><option value=")">a)</option><option value="">بدون (A)</option></select></label>
+      <label>علامة بعد رقم البند<select data-bind="design.itemSep"><option value="auto">تلقائي</option><option value=".">1.</option><option value="-">1-</option><option value=")">1)</option></select></label>
+      <label>شكل درجة البند<select data-bind="design.itemMarkFmt"><option value="plain">(10)</option><option value="unit">(10 pts) / (10 درجات)</option></select></label>
+      <label>أعمدة الأسئلة<select data-bind="design.cols"><option value="1">عمود واحد</option><option value="2">عمودان بخط فاصل</option></select></label>
+      <label class="check"><input type="checkbox" data-bind="design.nameFields"> حقلا «الاسم» و«الرقم» في الكليشة</label>
+      <label>عبارة نهاية الأسئلة<input data-bind="design.endText" placeholder="انتهت الأسئلة"></label>
       <label>تصميم الكليشة<select data-bind="design.head">
         <option value="classic">كلاسيكي</option><option value="band">شريط ملوّن</option><option value="center">وسطي رسمي</option><option value="gold">ذهبي</option></select></label>
       <label>إطار الورقة<select data-bind="design.frame">
@@ -253,7 +261,6 @@
     <div class="actions">
       <button class="btn gold grow" id="btnPrint">🖨️ طباعة / حفظ PDF</button>
       <button class="btn grow" id="btnPrintKey">📗 طباعة نموذج الإجابة</button>
-      <button class="btn grow" id="btnPdf" hidden>💾 حفظ PDF مباشرة</button>
     </div>
     <div class="actions">
       <button class="btn grow" id="btnWord">📘 حفظ Word</button>
@@ -307,8 +314,8 @@
 <script src="js/data.js"></script>
 <script src="js/format.js"></script>
 <script src="js/store.js"></script>
-<script src="js/templates.js"></script>
 <script src="js/paper.js"></script>
+<script src="js/templates.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/quran.js"></script>
 <script src="js/export.js"></script>
