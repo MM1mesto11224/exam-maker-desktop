@@ -1,0 +1,134 @@
+name: Release (Windows 32+64 / Linux / macOS)
+
+# يبني كل النسخ ويجمعها في صفحة Releases ليحمّل كل مستخدم ما يناسب جهازه.
+# التشغيل: تبويب Actions ← "Release (Windows 32+64 / Linux / macOS)" ← Run workflow ← أدخل رقم الإصدار.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "رقم الإصدار (مثل 1.2.0)"
+        required: true
+        default: "1.2.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.tag }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, tag: win-x64,     flags: "--win nsis --x64" }
+          - { os: windows-latest, tag: win-ia32,    flags: "--win nsis --ia32" }
+          - { os: ubuntu-latest,  tag: linux-x64,   flags: "--linux AppImage deb --x64" }
+          - { os: macos-latest,   tag: mac-arm64,   flags: "--mac dmg --arm64" }
+          - { os: macos-latest,   tag: mac-x64,     flags: "--mac dmg --x64" }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Locate app folder
+        run: |
+          if [ -f desktop/package.json ]; then echo "APPDIR=desktop" >> "$GITHUB_ENV"; else echo "APPDIR=." >> "$GITHUB_ENV"; fi
+
+      - name: Install
+        run: cd "$APPDIR" && npm install --no-audit --no-fund
+
+      - name: Prepare web folder
+        run: |
+          cd "$APPDIR"
+          if [ ! -d web ] && [ -f scripts/copy-web.js ]; then node scripts/copy-web.js; fi
+          test -f web/index.html || { echo "web/index.html not found"; exit 1; }
+
+      - name: Write release build config
+        run: |
+          cd "$APPDIR"
+          cat > eb-release.json <<'EOF'
+          {
+            "appId": "org.openexam.maker",
+            "productName": "ExamMaker",
+            "copyright": "MIT — المدرس محمد مسطو",
+            "directories": { "output": "dist", "buildResources": "build" },
+            "files": ["main.js", "preload.js", "package.json"],
+            "extraResources": [{ "from": "web", "to": "web" }],
+            "asar": true,
+            "compression": "maximum",
+            "electronLanguages": ["ar", "en-US"],
+            "win": { "icon": "build/icon.ico", "artifactName": "ExamMaker-Setup-${version}-${arch}.${ext}" },
+            "nsis": {
+              "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true,
+              "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "صانع الامتحانات"
+            },
+            "mac": {
+              "category": "public.app-category.education", "icon": "build/icon.png", "identity": null,
+              "artifactName": "ExamMaker-${version}-mac-${arch}.${ext}"
+            },
+            "dmg": { "title": "ExamMaker ${version}" },
+            "linux": {
+              "category": "Education", "icon": "build/icon.png", "synopsis": "Open exam paper maker",
+              "maintainer": "ExamMaker <exammaker@users.noreply.github.com>",
+              "artifactName": "ExamMaker-${version}-linux-${arch}.${ext}"
+            }
+          }
+          EOF
+
+      - name: Build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: cd "$APPDIR" && npx electron-builder --config eb-release.json ${{ matrix.flags }} --publish never
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: exam-maker-${{ matrix.tag }}
+          if-no-files-found: error
+          path: |
+            ${{ env.APPDIR }}/dist/*.exe
+            ${{ env.APPDIR }}/dist/*.dmg
+            ${{ env.APPDIR }}/dist/*.AppImage
+            ${{ env.APPDIR }}/dist/*.deb
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.event.inputs.version }}
+          name: صانع الامتحانات ${{ github.event.inputs.version }}
+          body: |
+            حمّل الملف المناسب لجهازك:
+
+            **ويندوز 10 أو أحدث**
+            - `ExamMaker-Setup-…-x64.exe` ← ويندوز 64 بت (الأغلب)
+            - `ExamMaker-Setup-…-ia32.exe` ← ويندوز 32 بت
+
+            **ماك**
+            - `ExamMaker-…-mac-arm64.dmg` ← أجهزة Apple Silicon (M1 وما بعده)
+            - `ExamMaker-…-mac-x64.dmg` ← أجهزة Intel
+            - البرنامج غير موقّع من آبل: عند أول فتح اضغط بزر الفأرة الأيمن على التطبيق ← فتح.
+
+            **لينوكس (64 بت)**
+            - `ExamMaker-…-linux-….AppImage` ← يعمل على أغلب التوزيعات (اجعله قابلًا للتنفيذ ثم شغّله)
+            - `ExamMaker-…-linux-….deb` ← لأوبنتو/ديبيان
+          files: |
+            out/*.exe
+            out/*.dmg
+            out/*.AppImage
+            out/*.deb
