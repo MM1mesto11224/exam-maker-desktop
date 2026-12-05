@@ -1,0 +1,11 @@
+/* إصلاح الانزياح الجانبي + مجموعات شريط الأدوات القابلة للطي (يُحمَّل بعد style.css) */
+html,body{max-width:100%;overflow-x:hidden}
+main,.card,.toolbar-wrap,.toolbar,.row,.grid,.grid2,.panel{min-width:0;max-width:100%}
+.toolbar{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px}
+.toolbar .grp{border:1px solid var(--line,#d6e0e6);border-radius:12px;background:#fff;margin:0}
+.toolbar .grp summary{padding:7px 12px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--brand,#0f4c5c);user-select:none}
+.toolbar .grp summary::-webkit-details-marker{display:none}
+.toolbar .grp summary::after{content:"▾";transition:.2s}
+.toolbar .grp[open] summary::after{transform:rotate(180deg)}
+.toolbar .btns{display:flex;flex-wrap:wrap;gap:5px;padding:2px 8px 8px}
+.toolbar .btns button{flex:0 0 auto}
